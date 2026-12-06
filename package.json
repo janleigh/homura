@@ -42,7 +42,7 @@
 		"oxlint-tsgolint": "^7.0.2009"
 	},
 	"peerDependencies": {
-		"typescript": "^5.9.3"
+		"typescript": "^5.9.3 || ^7.0.0"
 	},
 	"lint-staged": {
 		"*.{js,mjs,cjs,ts}": [
