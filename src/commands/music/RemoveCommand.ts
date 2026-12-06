@@ -47,10 +47,8 @@ export class RemoveCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("remove")
-					.setDescription(
-						"Remove a track or range of tracks from the queue",
-					)
+					.setName(this.name)
+					.setDescription(this.description)
 					.addIntegerOption((option) =>
 						option
 							.setName("position")

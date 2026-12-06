@@ -43,8 +43,8 @@ export class LoopCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("loop")
-					.setDescription("Set or cycle the playback loop mode")
+					.setName(this.name)
+					.setDescription(this.description)
 					.addStringOption((option) =>
 						option
 							.setName("mode")

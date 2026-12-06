@@ -52,10 +52,8 @@ export class PlayCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("play")
-					.setDescription(
-						"Play a track or search with a selection menu",
-					)
+					.setName(this.name)
+					.setDescription(this.description)
 					.addStringOption((option) =>
 						option
 							.setName("query")

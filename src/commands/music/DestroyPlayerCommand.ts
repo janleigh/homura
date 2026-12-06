@@ -42,9 +42,7 @@ export class DestroyPlayerCommand extends Command {
 	) {
 		registry.registerChatInputCommand(
 			(builder) =>
-				builder
-					.setName("destroy")
-					.setDescription("Destroy the music player"),
+				builder.setName(this.name).setDescription(this.description),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
 	}

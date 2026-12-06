@@ -47,9 +47,7 @@ export class QueueCommand extends Command {
 	) {
 		registry.registerChatInputCommand(
 			(builder) =>
-				builder
-					.setName("queue")
-					.setDescription("Display the current music queue"),
+				builder.setName(this.name).setDescription(this.description),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
 	}

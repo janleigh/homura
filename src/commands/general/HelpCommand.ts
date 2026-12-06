@@ -38,11 +38,7 @@ export class HelpCommand extends Command {
 	) {
 		registry.registerChatInputCommand(
 			(builder) =>
-				builder
-					.setName("help")
-					.setDescription(
-						"Recieve a list of commands and overall bot information",
-					),
+				builder.setName(this.name).setDescription(this.description),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
 	}

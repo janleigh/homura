@@ -46,11 +46,11 @@ export class VolumeCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("volume")
-					.setDescription("Check or adjust the playback volume")
+					.setName(this.name)
+					.setDescription(this.description)
 					.addIntegerOption((option) =>
 						option
-							.setName("level")
+							.setName("value")
 							.setDescription(
 								`The volume percentage to set (0 - ${MUSIC_CONFIG.maxVolume}%)`,
 							)
@@ -69,7 +69,7 @@ export class VolumeCommand extends Command {
 			interaction.guildId!,
 		)!;
 
-		const level = interaction.options.getInteger("level");
+		const level = interaction.options.getInteger("value");
 
 		if (level === null) {
 			const volumeEmoji =

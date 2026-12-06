@@ -45,8 +45,8 @@ export class EvaluateCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("eval")
-					.setDescription("Execute some raw JavaScript code")
+					.setName(this.name)
+					.setDescription(this.description)
 					.addStringOption((option) =>
 						option
 							.setName("input")

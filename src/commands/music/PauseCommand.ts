@@ -42,11 +42,7 @@ export class PauseCommand extends Command {
 	) {
 		registry.registerChatInputCommand(
 			(builder) =>
-				builder
-					.setName("pause")
-					.setDescription(
-						"[Deprecated] Pause playback. Use /playback pause instead",
-					),
+				builder.setName(this.name).setDescription(this.description),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
 	}

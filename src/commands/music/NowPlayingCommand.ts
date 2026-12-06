@@ -53,11 +53,7 @@ export class NowPlayingCommand extends Command {
 	) {
 		registry.registerChatInputCommand(
 			(builder) =>
-				builder
-					.setName("nowplaying")
-					.setDescription(
-						"Display detailed information and playback controls for the current track",
-					),
+				builder.setName(this.name).setDescription(this.description),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
 	}

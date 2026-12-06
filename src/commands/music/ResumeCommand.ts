@@ -41,11 +41,7 @@ export class ResumeCommand extends Command {
 	) {
 		registry.registerChatInputCommand(
 			(builder) =>
-				builder
-					.setName("resume")
-					.setDescription(
-						"[Deprecated] Resume playback. Use /playback resume instead",
-					),
+				builder.setName(this.name).setDescription(this.description),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
 	}

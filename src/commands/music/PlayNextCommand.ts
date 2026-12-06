@@ -53,10 +53,8 @@ export class PlayNextCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("playnext")
-					.setDescription(
-						"Play a track or playlist next in the queue",
-					)
+					.setName(this.name)
+					.setDescription(this.description)
 					.addStringOption((option) =>
 						option
 							.setName("query")

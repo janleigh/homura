@@ -41,11 +41,7 @@ export class ShuffleCommand extends Command {
 	) {
 		registry.registerChatInputCommand(
 			(builder) =>
-				builder
-					.setName("shuffle")
-					.setDescription(
-						"Randomize the order of tracks in the queue",
-					),
+				builder.setName(this.name).setDescription(this.description),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
 	}

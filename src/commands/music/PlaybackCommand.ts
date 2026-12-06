@@ -42,8 +42,8 @@ export class PlaybackCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("playback")
-					.setDescription("Control audio playback")
+					.setName(this.name)
+					.setDescription(this.description)
 					.addSubcommand((subcommand) =>
 						subcommand
 							.setName("pause")

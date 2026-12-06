@@ -45,10 +45,8 @@ export class ConfigCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("config")
-					.setDescription(
-						"Configure server DJ roles and command permissions",
-					)
+					.setName(this.name)
+					.setDescription(this.description)
 					.setDefaultMemberPermissions(
 						PermissionFlagsBits.ManageGuild,
 					)

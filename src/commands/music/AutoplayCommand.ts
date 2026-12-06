@@ -43,9 +43,13 @@ export class AutoplayCommand extends Command {
 	public override registerApplicationCommands(
 		registry: ApplicationCommandRegistry,
 	): Awaitable<void> {
-		registry.registerChatInputCommand((builder) => builder, {
-			behaviorWhenNotIdentical: RegisterBehavior.Overwrite,
-		});
+		registry.registerChatInputCommand(
+			(builder) =>
+				builder.setName(this.name).setDescription(this.description),
+			{
+				behaviorWhenNotIdentical: RegisterBehavior.Overwrite,
+			},
+		);
 	}
 
 	public async chatInputRun(

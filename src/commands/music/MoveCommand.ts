@@ -47,10 +47,8 @@ export class MoveCommand extends Command {
 		registry.registerChatInputCommand(
 			(builder) =>
 				builder
-					.setName("move")
-					.setDescription(
-						"Move a track to a different position in the queue",
-					)
+					.setName(this.name)
+					.setDescription(this.description)
 					.addIntegerOption((option) =>
 						option
 							.setName("from")
