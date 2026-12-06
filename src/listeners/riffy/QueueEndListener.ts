@@ -32,21 +32,26 @@ import { LAVALINK_EVENTS } from "@/config";
 export class QueueEndListener extends Listener {
 	public async run(player: Player) {
 		const client = this.container.client as BaseClient;
-		clearSkipVotes(client, player.guildId);
 
-		const channel = client.channels.cache.get(player.textChannel) as
-			| TextChannel
-			| undefined;
+		if (player.isAutoplay) {
+			void player.autoplay(player);
+		} else {
+			clearSkipVotes(client, player.guildId);
 
-		player.destroy();
+			const channel = client.channels.cache.get(player.textChannel) as
+				| TextChannel
+				| undefined;
 
-		if (!LAVALINK_EVENTS.queueEnd) return;
+			player.destroy();
 
-		if (channel) {
-			await channel.send({
-				components: [createQueueEndContainer()],
-				flags: MessageFlags.IsComponentsV2,
-			});
+			if (!LAVALINK_EVENTS.queueEnd) return;
+
+			if (channel) {
+				await channel.send({
+					components: [createQueueEndContainer()],
+					flags: MessageFlags.IsComponentsV2,
+				});
+			}
 		}
 	}
 }

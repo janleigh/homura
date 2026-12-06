@@ -73,6 +73,14 @@ export class PlayCommand extends Command {
 									value: src.value,
 								})),
 							),
+					)
+					.addBooleanOption((option) =>
+						option
+							.setName("shuffle")
+							.setDescription(
+								"Shuffle the queue after adding the track(s) [mostly for playlists]",
+							)
+							.setRequired(false),
 					),
 			{ behaviorWhenNotIdentical: RegisterBehavior.Overwrite },
 		);
@@ -88,6 +96,7 @@ export class PlayCommand extends Command {
 
 		await interaction.deferReply();
 		const query = interaction.options.getString("query", true);
+		const shuffle = interaction.options.getBoolean("shuffle") ?? false;
 		let currentSource =
 			interaction.options.getString("source") ??
 			getDefaultSearchPlatform();
@@ -116,6 +125,8 @@ export class PlayCommand extends Command {
 					track.info.requester = interaction.user;
 					player.queue.add(track);
 				}
+
+				if (shuffle) player.queue.shuffle();
 
 				await interaction.editReply({
 					components: [
