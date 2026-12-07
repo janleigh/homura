@@ -48,6 +48,9 @@
 		"*.{js,mjs,cjs,ts}": [
 			"oxlint",
 			"oxfmt"
+		],
+		"*.{json,toml}": [
+			"oxfmt"
 		]
 	}
 }
