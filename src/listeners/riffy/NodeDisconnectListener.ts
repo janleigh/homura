@@ -18,15 +18,21 @@
 import type { BaseClient } from "@lib/BaseClient";
 import { ApplyOptions } from "@sapphire/decorators";
 import { Listener, container } from "@sapphire/framework";
+import type { Node } from "riffy";
 
 @ApplyOptions<Listener.Options>({
 	emitter: (container.client as BaseClient).riffy,
 	event: "nodeDisconnect",
 })
 export class NodeDisconnectListener extends Listener {
-	public run(node: any) {
+	public run(node: Node, reason: unknown) {
+		const details =
+			typeof reason === "string"
+				? reason
+				: (JSON.stringify(reason) ?? "Unknown");
 		this.container.logger.info(
-			`Lavalink[nodeDisconnect] Node "${node.name}" disconnected. Reason: ${node.reason}`,
+			`Lavalink[nodeDisconnect] Node "${node.name}" disconnected. Reason: ${details}`,
 		);
+		node.reconnect();
 	}
 }

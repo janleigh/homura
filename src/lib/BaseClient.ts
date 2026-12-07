@@ -53,6 +53,7 @@ export class BaseClient extends SapphireClient {
 			},
 			defaultSearchPlatform: MUSIC_CONFIG.defaultSearchPlatform,
 			restVersion: "v4",
+			reconnectTries: Number.POSITIVE_INFINITY,
 			bypassChecks: {
 				nodeFetchInfo: true,
 			},
